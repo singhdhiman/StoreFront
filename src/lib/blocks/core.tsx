@@ -154,8 +154,166 @@ const sectionBlock: BlockDefinition = {
   },
 };
 
+// Heading Block
+const headingBlock: BlockDefinition = {
+  type: 'core.heading',
+  name: 'Heading',
+  schema: {
+    props: {
+      text: { type: 'string', required: true },
+      level: { type: 'number', default: 2 },
+      align: { type: 'string', default: 'left' },
+    },
+  },
+  render: (props, ctx) => {
+    const Tag = `h${props.level || 2}` as keyof JSX.IntrinsicElements;
+    return (
+      <section className="heading-block">
+        <Tag
+          style={{
+            textAlign: props.align || 'left',
+            color: ctx.theme.tokens['color.primary'] || '#000',
+          }}
+        >
+          {props.text}
+        </Tag>
+      </section>
+    );
+  },
+};
+
+// Button Block
+const buttonBlock: BlockDefinition = {
+  type: 'core.button',
+  name: 'Button',
+  schema: {
+    props: {
+      text: { type: 'string', required: true },
+      link: { type: 'string', required: true },
+      variant: { type: 'string', default: 'primary' },
+      size: { type: 'string', default: 'medium' },
+    },
+  },
+  render: (props, ctx) => {
+    const style = {
+      '--color-primary': ctx.theme.tokens['color.primary'] || '#000',
+    } as React.CSSProperties;
+
+    return (
+      <section className="button-block">
+        <a
+          href={props.link}
+          className={`btn btn-${props.variant || 'primary'} btn-${props.size || 'medium'}`}
+          style={style}
+        >
+          {props.text}
+        </a>
+      </section>
+    );
+  },
+};
+
+// Image Block
+const imageBlock: BlockDefinition = {
+  type: 'core.image',
+  name: 'Image',
+  schema: {
+    props: {
+      src: { type: 'string', required: true },
+      alt: { type: 'string', required: true },
+      width: { type: 'string', default: '100%' },
+      align: { type: 'string', default: 'center' },
+    },
+  },
+  render: (props, ctx) => {
+    return (
+      <section className="image-block" style={{ textAlign: props.align || 'center' }}>
+        <img
+          src={props.src}
+          alt={props.alt}
+          style={{
+            width: props.width || '100%',
+            maxWidth: '100%',
+            height: 'auto',
+            borderRadius: ctx.theme.tokens['radius.md'] || '8px',
+          }}
+        />
+      </section>
+    );
+  },
+};
+
+// Spacer Block
+const spacerBlock: BlockDefinition = {
+  type: 'core.spacer',
+  name: 'Spacer',
+  schema: {
+    props: {
+      height: { type: 'string', default: '2rem' },
+    },
+  },
+  render: (props, ctx) => {
+    return (
+      <div
+        style={{
+          height: props.height || '2rem',
+          width: '100%',
+        }}
+      />
+    );
+  },
+};
+
+// Divider Block
+const dividerBlock: BlockDefinition = {
+  type: 'core.divider',
+  name: 'Divider',
+  schema: {
+    props: {
+      style: { type: 'string', default: 'solid' },
+      color: { type: 'string', default: '#e0e0e0' },
+      thickness: { type: 'string', default: '1px' },
+    },
+  },
+  render: (props, ctx) => {
+    return (
+      <section className="divider-block">
+        <hr
+          style={{
+            border: 'none',
+            borderTop: `${props.thickness || '1px'} ${props.style || 'solid'} ${props.color || '#e0e0e0'}`,
+            margin: '2rem 0',
+          }}
+        />
+      </section>
+    );
+  },
+};
+
+// Columns Block (container for side-by-side content)
+const columnsBlock: BlockDefinition = {
+  type: 'core.columns',
+  name: 'Columns',
+  schema: {
+    props: {
+      columns: { type: 'number', default: 2 },
+      gap: { type: 'string', default: '2rem' },
+    },
+  },
+  render: (props, ctx) => {
+    // This is a placeholder - actual rendering happens in renderer.tsx
+    return null;
+  },
+};
+
 // Register all core blocks
 blockRegistry.register(heroBlock);
 blockRegistry.register(productGridBlock);
 blockRegistry.register(textBlock);
 blockRegistry.register(sectionBlock);
+blockRegistry.register(headingBlock);
+blockRegistry.register(buttonBlock);
+blockRegistry.register(imageBlock);
+blockRegistry.register(spacerBlock);
+blockRegistry.register(dividerBlock);
+blockRegistry.register(columnsBlock);

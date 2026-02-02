@@ -31,18 +31,50 @@ export default function PagesPage() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     
-    // Create a simple default page structure
+    // Create a simple default page structure with sample data
     const defaultRoot: BlockSchema = {
       type: 'core.section',
       props: {
         padding: '2rem',
+        backgroundColor: '#ffffff',
       },
       children: [
         {
           type: 'core.hero',
           props: {
-            title: 'Welcome',
-            subtitle: 'This is a new page',
+            title: 'Welcome to Your Store',
+            subtitle: 'This is your new page. Edit it to customize!',
+            imageUrl: 'https://via.placeholder.com/1200x600?text=Hero+Image',
+            ctaText: 'Shop Now',
+            ctaLink: '/collections',
+          },
+        },
+        {
+          type: 'core.spacer',
+          props: {
+            height: '2rem',
+          },
+        },
+        {
+          type: 'core.heading',
+          props: {
+            text: 'Featured Products',
+            level: 2,
+            align: 'center',
+          },
+        },
+        {
+          type: 'core.text',
+          props: {
+            content: '<p>Check out our amazing collection of products below.</p>',
+            align: 'center',
+          },
+        },
+        {
+          type: 'commerce.productGrid',
+          props: {
+            collectionHandle: 'winter',
+            columns: 3,
           },
         },
       ],

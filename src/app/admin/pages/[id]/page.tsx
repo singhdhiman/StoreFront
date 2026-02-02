@@ -48,12 +48,68 @@ export default function PageEditor() {
     }
   }
 
+  function getSampleProps(type: string): Record<string, any> {
+    const samples: Record<string, Record<string, any>> = {
+      'core.hero': {
+        title: 'Welcome to Our Store',
+        subtitle: 'Discover amazing products and great deals',
+        imageUrl: 'https://via.placeholder.com/1200x600?text=Hero+Image',
+        ctaText: 'Shop Now',
+        ctaLink: '/collections'
+      },
+      'core.text': {
+        content: '<p>This is a sample text block. You can edit this content to add your own text, links, and HTML formatting.</p>',
+        align: 'left'
+      },
+      'core.section': {
+        padding: '2rem',
+        backgroundColor: '#ffffff'
+      },
+      'commerce.productGrid': {
+        collectionHandle: 'winter',
+        columns: 3
+      },
+      'core.heading': {
+        text: 'Section Heading',
+        level: 2,
+        align: 'left'
+      },
+      'core.button': {
+        text: 'Click Me',
+        link: '/collections',
+        variant: 'primary',
+        size: 'medium'
+      },
+      'core.image': {
+        src: 'https://via.placeholder.com/800x600?text=Image',
+        alt: 'Sample Image',
+        width: '100%',
+        align: 'center'
+      },
+      'core.spacer': {
+        height: '2rem'
+      },
+      'core.divider': {
+        style: 'solid',
+        color: '#e0e0e0',
+        thickness: '1px'
+      },
+      'core.columns': {
+        columns: 2,
+        gap: '2rem'
+      }
+    };
+    return samples[type] || {};
+  }
+
   function addBlock(type: string) {
     try {
       const parsed = JSON.parse(jsonText) as BlockSchema;
+      const sampleProps = getSampleProps(type);
+      
       const newBlock: BlockSchema = {
         type,
-        props: {},
+        props: sampleProps,
       };
 
       if (!parsed.children) {

@@ -200,6 +200,23 @@ export function renderBlock(
           </section>
         );
       }
+      // For columns blocks, render children in a grid
+      if (block.type === 'core.columns') {
+        const columns = props.columns || 2;
+        const gap = props.gap || '2rem';
+        return (
+          <section
+            className="columns-container"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: `repeat(${columns}, 1fr)`,
+              gap: gap,
+            }}
+          >
+            {renderedChildren}
+          </section>
+        );
+      }
       // For other blocks that might support children, render them
       return (
         <>

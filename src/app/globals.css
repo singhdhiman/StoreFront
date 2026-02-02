@@ -136,6 +136,94 @@ body {
   width: 100%;
 }
 
+/* Heading Block Styles */
+.heading-block {
+  padding: 1rem 0;
+}
+
+.heading-block h1,
+.heading-block h2,
+.heading-block h3,
+.heading-block h4,
+.heading-block h5,
+.heading-block h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.heading-block h1 {
+  font-size: 2.5rem;
+}
+
+.heading-block h2 {
+  font-size: 2rem;
+}
+
+.heading-block h3 {
+  font-size: 1.5rem;
+}
+
+/* Button Block Styles */
+.button-block {
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-medium {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  background: var(--color-primary, #000);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #666;
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-primary, #000);
+  color: var(--color-primary, #000);
+}
+
+/* Image Block Styles */
+.image-block {
+  padding: 1rem 0;
+}
+
+.image-block img {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Spacer Block */
+/* Handled inline via style */
+
+/* Divider Block */
+.divider-block {
+  width: 100%;
+}
+
+/* Columns Block */
+.columns-container {
+  width: 100%;
+}
+
 /* Block Error Styles */
 .block-error {
   margin: 1rem;

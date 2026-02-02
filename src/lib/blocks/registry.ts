@@ -49,6 +49,8 @@ class BlockRegistry {
     // Validate props
     for (const [key, propSchema] of Object.entries(schema)) {
       if (propSchema.required && !(key in block.props)) {
+    
+    
         errors.push(`Missing required prop: ${key} for block ${block.type}`);
       }
     }
